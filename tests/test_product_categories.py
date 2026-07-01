@@ -16,6 +16,30 @@ class TestProduct:
         assert product.price == 50000.0
         assert product.quantity == 10
 
+    def test_product_price_setter_valid(self):
+        product = Product("Телефон", "Смартфон", 50000.0, 10)
+        product.price = 45000.0
+        assert product.price == 45000.0
+
+    def test_product_price_setter_invalid(self, capsys):
+        product = Product("Телефон", "Смартфон", 50000.0, 10)
+        product.price = -100
+        captured = capsys.readouterr()
+        assert "Цена не должна быть нулевая или отрицательная" in captured.out
+        assert product.price == 50000.0
+
+    def test_product_new_product_classmethod(self):
+        product_data = {
+            "name": "Планшет",
+            "description": "Сенсорный планшет",
+            "price": 30000.0,
+            "quantity": 10
+        }
+        product = Product.new_product(product_data)
+        assert product.name == "Планшет"
+        assert product.price == 30000.0
+        assert product.quantity == 10
+
 
 class TestCategory:
     """Тесты для класса Category"""
@@ -24,14 +48,36 @@ class TestCategory:
         category = Category("Электроника", "Электронные товары")
         assert category.name == "Электроника"
         assert category.description == "Электронные товары"
-        assert category.products == []
+        assert category._Category__products == []
 
     def test_category_initialization_with_products(self):
         product1 = Product("Телефон", "Смартфон", 50000.0, 10)
         product2 = Product("Ноутбук", "Игровой", 80000.0, 5)
         category = Category("Электроника", "Электронные товары", [product1, product2])
-        assert len(category.products) == 2
-        assert category.products[0].name == "Телефон"
+        assert len(category._Category__products) == 2
+        assert category._Category__products[0].name == "Телефон"
+
+    def test_category_add_product(self):
+        category = Category("Электроника", "Электронные товары")
+        product = Product("Телефон", "Смартфон", 50000.0, 10)
+        category.add_product(product)
+        assert len(category._Category__products) == 1
+        assert category._Category__products[0].name == "Телефон"
+
+    def test_category_add_product_increments_count(self):
+        initial_count = Category.product_count
+        category = Category("Электроника", "Электронные товары")
+        product = Product("Телефон", "Смартфон", 50000.0, 10)
+        category.add_product(product)
+        assert Category.product_count == initial_count + 1
+
+    def test_category_products_getter(self):
+        product1 = Product("Телефон", "Смартфон", 50000.0, 10)
+        product2 = Product("Ноутбук", "Игровой", 80000.0, 5)
+        category = Category("Электроника", "Электронные товары", [product1, product2])
+        result = category.products
+        assert "Телефон, 50000.0 руб. Остаток: 10 шт." in result
+        assert "Ноутбук, 80000.0 руб. Остаток: 5 шт." in result
 
     def test_category_count_increments(self):
         initial_count = Category.category_count
