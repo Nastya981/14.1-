@@ -16,6 +16,22 @@ class TestProduct:
         assert product.price == 50000.0
         assert product.quantity == 10
 
+    def test_product_str(self):
+        product = Product("Телефон", "Смартфон", 50000.0, 10)
+        expected = "Телефон, 50000.0 руб. Остаток: 10 шт."
+        assert str(product) == expected
+
+    def test_product_add(self):
+        product1 = Product("Товар1", "Описание1", 100.0, 10)
+        product2 = Product("Товар2", "Описание2", 200.0, 5)
+        result = product1 + product2
+        assert result == 100 * 10 + 200 * 5  # 1000 + 1000 = 2000
+
+    def test_product_add_invalid_type(self):
+        product = Product("Телефон", "Смартфон", 50000.0, 10)
+        with pytest.raises(TypeError):
+            product + "строка"
+
     def test_product_price_setter_valid(self):
         product = Product("Телефон", "Смартфон", 50000.0, 10)
         product.price = 45000.0
@@ -56,6 +72,13 @@ class TestCategory:
         category = Category("Электроника", "Электронные товары", [product1, product2])
         assert len(category._Category__products) == 2
         assert category._Category__products[0].name == "Телефон"
+
+    def test_category_str(self):
+        product1 = Product("Телефон", "Смартфон", 50000.0, 10)
+        product2 = Product("Ноутбук", "Игровой", 80000.0, 5)
+        category = Category("Электроника", "Электронные товары", [product1, product2])
+        expected = "Электроника, количество продуктов: 15 шт."
+        assert str(category) == expected
 
     def test_category_add_product(self):
         category = Category("Электроника", "Электронные товары")
