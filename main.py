@@ -1,30 +1,48 @@
-﻿from src.product_categories import Product, Category
+﻿from src.product_classes import Product, Category, Smartphone, LawnGrass
 
 
 def main() -> None:
     print("=" * 50)
-    print("ДЕМОНСТРАЦИЯ РАБОТЫ КЛАССОВ Product И Category")
+    print("ДЕМОНСТРАЦИЯ НАСЛЕДОВАНИЯ Product -> Smartphone, LawnGrass")
     print("=" * 50)
 
-    p1 = Product("Смартфон", "Мощный смартфон", 50000.0, 15)
-    p2 = Product("Ноутбук", "Игровой ноутбук", 89999.99, 8)
-    p3 = Product("Наушники", "Беспроводные наушники", 5000.0, 30)
+    product = Product("Ноутбук", "Игровой ноутбук", 89999.99, 8)
+    phone = Smartphone("iPhone 15", "Смартфон", 99999.0, 10,
+                      "A16 Bionic", "iPhone 15 Pro", 256, "Титан")
+    grass = LawnGrass("Газонная трава", "Для газона", 500.0, 100,
+                     "Россия", 7, "Зелёный")
 
     print("\n📦 Товары:")
-    print(f"  - {p1.name}: {p1.price} руб. (в наличии: {p1.quantity} шт.)")
-    print(f"  - {p2.name}: {p2.price} руб. (в наличии: {p2.quantity} шт.)")
-    print(f"  - {p3.name}: {p3.price} руб. (в наличии: {p3.quantity} шт.)")
+    print(f"  - {product}")
+    print(f"  - {phone}")
+    print(f"  - {grass}")
 
-    electronics = Category("Электроника", "Электронные товары", [p1, p2])
-    audio = Category("Аудио", "Аудио-товары", [p3])
+    print("\n📱 Смартфон:")
+    print(f"  - Модель: {phone.model}")
+    print(f"  - Процессор: {phone.efficiency}")
+    print(f"  - Память: {phone.memory} ГБ")
+    print(f"  - Цвет: {phone.color}")
 
-    print("\n📂 Категории:")
-    print(f"  - {electronics.name}: товаров: {len(electronics.products)}")
-    print(f"  - {audio.name}: товаров: {len(audio.products)}")
+    print("\n🌿 Газонная трава:")
+    print(f"  - Страна: {grass.country}")
+    print(f"  - Срок прорастания: {grass.germination_period} дней")
 
-    print("\n📊 Статистика:")
-    print(f"  - Всего категорий: {Category.category_count}")
-    print(f"  - Всего товаров: {Category.product_count}")
+    phone2 = Smartphone("iPhone 14", "Смартфон", 79999.0, 5,
+                       "A15 Bionic", "iPhone 14 Pro", 128, "Космический")
+    total_cost = phone + phone2
+    print(f"\n💰 Общая стоимость двух смартфонов: {total_cost} руб.")
+
+    try:
+        phone + grass
+    except TypeError as e:
+        print(f"\n❌ Ошибка: {e}")
+
+    electronics = Category("Электроника", "Электронные товары")
+    electronics.add_product(phone)
+    electronics.add_product(phone2)
+
+    print("\n📂 Категория 'Электроника':")
+    print(electronics.products)
 
     print("\n" + "=" * 50)
 
